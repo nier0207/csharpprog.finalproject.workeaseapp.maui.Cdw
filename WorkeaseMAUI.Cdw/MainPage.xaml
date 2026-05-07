@@ -7,65 +7,80 @@
 
     <Grid RowDefinitions="Auto, *, Auto">
 
-        <Border Grid.Row="0" BackgroundColor="#FF33CC" StrokeThickness="0" HeightRequest="75">
+        <Border Grid.Row="0" StrokeThickness="0" HeightRequest="80">
             <Border.StrokeShape>
-                <RoundRectangle CornerRadius="0,0,15,15" />
+                <RoundRectangle CornerRadius="0,0,20,20" />
             </Border.StrokeShape>
-            <Grid ColumnDefinitions="*, Auto" Margin="20,0">
-                <HorizontalStackLayout Grid.Column="0" VerticalOptions="Center" Spacing="8">
+
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#ff5757" Offset="0.0" />
+                    <GradientStop Color="#ff52e3" Offset="1.0" />
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <Grid ColumnDefinitions="*, Auto" Margin="25,0">
+                <HorizontalStackLayout Grid.Column="0" VerticalOptions="Center" Spacing="10">
                     <Image Source="workease.png" HeightRequest="35" WidthRequest="35" />
-                    <Label Text="Workease" TextColor="White" FontAttributes="Bold" FontSize="22" VerticalOptions="Center" />
+                    <Label Text="Workease" TextColor="White" FontAttributes="Bold" FontSize="24" VerticalOptions="Center" />
                 </HorizontalStackLayout>
-                <Image Grid.Column="1" Source="menu.png" HeightRequest="30" WidthRequest="30" VerticalOptions="Center" />
+                <Image Grid.Column="1" Source="menu.png" HeightRequest="28" WidthRequest="28" VerticalOptions="Center" />
             </Grid>
         </Border>
 
         <ContentView x:Name="MainContentArea" Grid.Row="1" />
 
-        <Border Grid.Row="2" Margin="20,5,20,15" Padding="10,8" BackgroundColor="#FF33CC" HeightRequest="85" StrokeThickness="0">
+        <Border Grid.Row="2" Margin="20,5,20,15" Padding="10,8" HeightRequest="85" StrokeThickness="0">
             <Border.StrokeShape>
                 <RoundRectangle CornerRadius="40" />
             </Border.StrokeShape>
+
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                  
+                    <GradientStop Color="#ff52e3" Offset="1.0" />
+                </LinearGradientBrush>
+            </Border.Background>
 
             <Grid ColumnDefinitions="*, *, *, *, *">
                 <VerticalStackLayout Grid.Column="0" VerticalOptions="Center" Spacing="2">
                     <VerticalStackLayout.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnHomeClicked" />
                     </VerticalStackLayout.GestureRecognizers>
-                    <Image Source="home.png" HeightRequest="28" WidthRequest="28" />
-                    <Label Text="Home" TextColor="White" HorizontalOptions="Center" FontSize="11" />
+                    <Image Source="home.png" HeightRequest="26" WidthRequest="26" />
+                    <Label Text="Home" TextColor="White" HorizontalOptions="Center" FontSize="10" />
                 </VerticalStackLayout>
 
                 <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
                     <VerticalStackLayout.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnAttendanceClicked" />
                     </VerticalStackLayout.GestureRecognizers>
-                    <Image Source="attendance.png" HeightRequest="28" WidthRequest="28" />
-                    <Label Text="Attendance" TextColor="White" HorizontalOptions="Center" FontSize="11" />
+                    <Image Source="attendance.png" HeightRequest="26" WidthRequest="26" />
+                    <Label Text="Attendance" TextColor="White" HorizontalOptions="Center" FontSize="10" />
                 </VerticalStackLayout>
 
                 <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" Spacing="2">
                     <VerticalStackLayout.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnHealthClicked" />
                     </VerticalStackLayout.GestureRecognizers>
-                    <Image Source="health.png" HeightRequest="28" WidthRequest="28" />
-                    <Label Text="Health" TextColor="White" HorizontalOptions="Center" FontSize="11" />
+                    <Image Source="health.png" HeightRequest="26" WidthRequest="26" />
+                    <Label Text="Health" TextColor="White" HorizontalOptions="Center" FontSize="10" />
                 </VerticalStackLayout>
 
                 <VerticalStackLayout Grid.Column="3" VerticalOptions="Center" Spacing="2">
                     <VerticalStackLayout.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnFeeClicked" />
                     </VerticalStackLayout.GestureRecognizers>
-                    <Image Source="fee.png" HeightRequest="28" WidthRequest="28" />
-                    <Label Text="Fee" TextColor="White" HorizontalOptions="Center" FontSize="11" />
+                    <Image Source="fee.png" HeightRequest="26" WidthRequest="26" />
+                    <Label Text="Fee" TextColor="White" HorizontalOptions="Center" FontSize="10" />
                 </VerticalStackLayout>
 
                 <VerticalStackLayout Grid.Column="4" VerticalOptions="Center" Spacing="2">
                     <VerticalStackLayout.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnReportsClicked" />
                     </VerticalStackLayout.GestureRecognizers>
-                    <Image Source="reports.png" HeightRequest="28" WidthRequest="28" />
-                    <Label Text="Reports" TextColor="White" HorizontalOptions="Center" FontSize="11" />
+                    <Image Source="reports.png" HeightRequest="26" WidthRequest="26" />
+                    <Label Text="Reports" TextColor="White" HorizontalOptions="Center" FontSize="10" />
                 </VerticalStackLayout>
             </Grid>
         </Border>

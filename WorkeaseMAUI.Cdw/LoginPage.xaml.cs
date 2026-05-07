@@ -36,7 +36,7 @@ namespace WorkeaseMAUI.Cdw
             else
             {
                 // MALI ANG CREDENTIALS
-                await DisplayAlert("Login Failed", "Mali ang iyong Email o Password. Subukan ulit.", "OK");
+                await DisplayAlert("Login Failed", "Wrong Email and Password. Try Again.", "OK");
 
                 // Optional: I-clear ang password field para malinis
                 PasswordEntry.Text = string.Empty;
