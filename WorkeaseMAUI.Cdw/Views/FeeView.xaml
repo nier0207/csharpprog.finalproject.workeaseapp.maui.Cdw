@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WorkeaseMAUI.Cdw.Views.FeeView">
+
+    <Grid RowDefinitions="Auto, *">
+        <VerticalStackLayout Grid.Row="0" Padding="15,20,15,0" Spacing="15">
+
+            <Grid ColumnDefinitions="*, Auto, Auto" Margin="0,5">
+                <HorizontalStackLayout Spacing="5" VerticalOptions="Center">
+                    <Label Text="Fee Record" FontSize="20" FontAttributes="Bold" TextColor="Black"/>
+                    <Label Text="2025" FontSize="20" FontAttributes="Bold" TextColor="#FF66B2"/>
+                </HorizontalStackLayout>
+                <Image Grid.Column="1" Source="back_arrow.png" HeightRequest="20" WidthRequest="20" Margin="5,0"/>
+                <Image Grid.Column="2" Source="next_arrow.png" HeightRequest="20" WidthRequest="20" Margin="5,0"/>
+            </Grid>
+
+            <Border BackgroundColor="#FFE6F2" StrokeThickness="0" Padding="10">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="15" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Months" TextColor="White" HorizontalOptions="Center" FontAttributes="Bold" BackgroundColor="#FF66B2" Padding="20,5" WidthRequest="150" HorizontalTextAlignment="Center">
+                        <Label.Clip>
+                            <RoundRectangleGeometry CornerRadius="15" Rect="0,0,150,30"/>
+                        </Label.Clip>
+                    </Label>
+                    <Grid ColumnDefinitions="*, *, *, *, *" Padding="5,0">
+                        <Border Grid.Column="0" BackgroundColor="#FF66B2" HeightRequest="45" WidthRequest="45" HorizontalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="22.5"/>
+                            </Border.StrokeShape>
+                            <Label Text="Feb" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" FontSize="14"/>
+                        </Border>
+                        <Label Grid.Column="1" Text="Mar" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center" FontSize="14"/>
+                        <Label Grid.Column="2" Text="Apr" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center" FontSize="14"/>
+                        <Label Grid.Column="3" Text="May" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center" FontSize="14"/>
+                        <Label Grid.Column="4" Text="June" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center" FontSize="14"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+
+        <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Never">
+            <VerticalStackLayout Padding="15" Spacing="10">
+                <Label Text="Mark Attendance" FontSize="18" FontAttributes="Bold" TextColor="Black" Margin="0,5"/>
+
+                <Border BackgroundColor="#FFE6F2" StrokeThickness="0" Padding="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="15" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout>
+                        <Border BackgroundColor="#FF66B2" HeightRequest="40" StrokeThickness="0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="15,15,0,0" />
+                            </Border.StrokeShape>
+                            <Grid ColumnDefinitions="2*, *, *, *" Padding="10,0">
+                                <Label Text="01/01/2025 10:06:02 AM" TextColor="White" FontSize="11" FontAttributes="Bold" VerticalOptions="Center"/>
+                                <Label Grid.Column="1" Text="Amount" TextColor="White" FontSize="11" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                <Label Grid.Column="2" Text="Status" TextColor="White" FontSize="11" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                <Label Grid.Column="3" Text="Time" TextColor="White" FontSize="11" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Grid>
+                        </Border>
+
+                        <VerticalStackLayout Padding="10,15" Spacing="20">
+                            <Grid ColumnDefinitions="2*, *, *, *">
+                                <Label Text="Carlsen Jr Onia" TextColor="Black" FontSize="12" FontAttributes="Bold" VerticalOptions="Center"/>
+                                <Label Grid.Column="1" Text="₱100.00" TextColor="#33FF00" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                <Border Grid.Column="2" BackgroundColor="#33FF00" Padding="12,4" HorizontalOptions="Center">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="5"/>
+                                    </Border.StrokeShape>
+                                    <Label Text="Paid" TextColor="White" FontSize="11" FontAttributes="Bold"/>
+                                </Border>
+                                <Label Grid.Column="3" Text="8:00 AM" TextColor="Black" FontSize="11" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="2*, *, *, *">
+                                <Label Text="Kristine Mae Bonao" TextColor="Black" FontSize="12" FontAttributes="Bold" VerticalOptions="Center"/>
+                                <Label Grid.Column="1" Text="₱200.00" TextColor="#33FF00" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                <Border Grid.Column="2" BackgroundColor="#FF3B3B" Padding="12,4" HorizontalOptions="Center">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="5"/>
+                                    </Border.StrokeShape>
+                                    <Label Text="Unpaid" TextColor="White" FontSize="11" FontAttributes="Bold"/>
+                                </Border>
+                                <Label Grid.Column="3" Text="8:00 AM" TextColor="Black" FontSize="11" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Grid>
+
+                            <Grid ColumnDefinitions="2*, *, *, *">
+                                <Label Text="Kristine Mae Bonao" TextColor="Black" FontSize="12" FontAttributes="Bold" VerticalOptions="Center"/>
+                                <Label Grid.Column="1" Text="₱100.00" TextColor="#33FF00" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                <Border Grid.Column="2" BackgroundColor="#FF3B3B" Padding="12,4" HorizontalOptions="Center">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="5"/>
+                                    </Border.StrokeShape>
+                                    <Label Text="Unpaid" TextColor="White" FontSize="11" FontAttributes="Bold"/>
+                                </Border>
+                                <Label Grid.Column="3" Text="8:00 AM" TextColor="Black" FontSize="11" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentView>

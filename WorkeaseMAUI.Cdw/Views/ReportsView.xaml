@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WorkeaseMAUI.Cdw.Views.ReportsView">
+
+    <Grid RowDefinitions="Auto, *">
+        <VerticalStackLayout Grid.Row="0" Padding="15,20,15,0" Spacing="15">
+            <Grid ColumnDefinitions="*, Auto, Auto">
+                <HorizontalStackLayout Spacing="5" VerticalOptions="Center">
+                    <Label Text="Reports" FontSize="22" FontAttributes="Bold" TextColor="Black"/>
+                    <Label Text="2025" FontSize="22" FontAttributes="Bold" TextColor="#FF66B2"/>
+                </HorizontalStackLayout>
+                <Image Grid.Column="1" Source="back_arrow.png" HeightRequest="20" WidthRequest="20" Margin="5,0"/>
+                <Image Grid.Column="2" Source="next_arrow.png" HeightRequest="20" WidthRequest="20" Margin="5,0"/>
+            </Grid>
+
+            <Border BackgroundColor="#FFE6F2" StrokeThickness="0" Padding="10">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="15" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Months" TextColor="White" HorizontalOptions="Center" FontAttributes="Bold" BackgroundColor="#FF66B2" Padding="20,5" WidthRequest="150" HorizontalTextAlignment="Center">
+                        <Label.Clip>
+                            <RoundRectangleGeometry CornerRadius="15" Rect="0,0,150,30"/>
+                        </Label.Clip>
+                    </Label>
+                    <Grid ColumnDefinitions="*, *, *, *, *" Padding="5,0">
+                        <Border Grid.Column="0" BackgroundColor="#FF66B2" HeightRequest="40" WidthRequest="40" HorizontalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="20"/>
+                            </Border.StrokeShape>
+                            <Label Text="Feb" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" FontSize="12"/>
+                        </Border>
+                        <Label Grid.Column="1" Text="Mar" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        <Label Grid.Column="2" Text="Apr" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        <Label Grid.Column="3" Text="May" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        <Label Grid.Column="4" Text="June" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+
+        <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Never">
+            <VerticalStackLayout Padding="15" Spacing="20">
+
+                <Label Text="Monthly Overview" FontSize="18" FontAttributes="Bold" TextColor="Black"/>
+
+                <Grid ColumnDefinitions="*, *" ColumnSpacing="15">
+                    <Border Grid.Column="0" BackgroundColor="#FF66B2" Padding="15" StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="15"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout>
+                            <Label Text="Attendance" TextColor="#FFCCEA" FontSize="12"/>
+                            <Label Text="92%" TextColor="White" FontSize="28" FontAttributes="Bold"/>
+                            <Label Text="Present Today" TextColor="White" FontSize="10"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Column="1" BackgroundColor="#FF33CC" Padding="15" StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="15"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout>
+                            <Label Text="Collection" TextColor="#FFCCEA" FontSize="12"/>
+                            <Label Text="₱12.5k" TextColor="White" FontSize="28" FontAttributes="Bold"/>
+                            <Label Text="Total Paid" TextColor="White" FontSize="10"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <Border BackgroundColor="#FFE6F2" StrokeThickness="0" Padding="15">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="15" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Health Insights" FontAttributes="Bold" TextColor="Black"/>
+                        <Grid ColumnDefinitions="*, Auto">
+                            <Label Text="Normal Weight Children" FontSize="13" TextColor="Black"/>
+                            <Label Grid.Column="1" Text="18" TextColor="#FF66B2" FontAttributes="Bold"/>
+                        </Grid>
+                        <BoxView HeightRequest="1" Color="#FFB3D9"/>
+                        <Grid ColumnDefinitions="*, Auto">
+                            <Label Text="Underweight (Follow-up)" FontSize="13" TextColor="Black"/>
+                            <Label Grid.Column="1" Text="4" TextColor="#FF3B3B" FontAttributes="Bold"/>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button Text="Generate Monthly Report (PDF)" 
+                        BackgroundColor="#FF66B2" 
+                        TextColor="White" 
+                        CornerRadius="25" 
+                        HeightRequest="50" 
+                        FontAttributes="Bold"
+                        Margin="0,10,0,20"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentView>

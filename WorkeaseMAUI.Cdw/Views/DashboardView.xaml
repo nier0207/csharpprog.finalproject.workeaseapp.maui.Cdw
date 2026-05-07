@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WorkeaseMAUI.Cdw.Views.DashboardView">
+
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Grid ColumnDefinitions="Auto, *" ColumnSpacing="15">
+                <Grid Grid.Column="0" HeightRequest="120" WidthRequest="120">
+                    <Ellipse Fill="#FF33CC" Opacity="0.6" />
+                    <Border StrokeThickness="0" HeightRequest="100" WidthRequest="100" HorizontalOptions="Center" VerticalOptions="Center">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="50" />
+                        </Border.StrokeShape>
+                        <Image Source="profile_user.png" Aspect="AspectFill" />
+                    </Border>
+                    <Ellipse Fill="#33FF00" HeightRequest="25" WidthRequest="25" 
+                             VerticalOptions="End" HorizontalOptions="End" Margin="0,0,10,10" />
+                </Grid>
+
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                    <Label Text="Welcome back!" FontSize="18" TextColor="#333333" />
+                    <Label Text="Onia Carlsen" FontSize="28" FontAttributes="Bold" TextColor="#FF33CC" Margin="0,-5,0,0" />
+                    <Label Text="Parent" FontSize="16" TextColor="Gray" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Border BackgroundColor="#33CCFF" StrokeThickness="0" HeightRequest="180">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20" />
+                </Border.StrokeShape>
+                <Label Text="// Cdw Center Overview" TextColor="#33FF00" FontAttributes="Bold" 
+                       HorizontalOptions="Center" VerticalOptions="Center" FontSize="20" />
+            </Border>
+
+            <Label Text="Children Overview" FontSize="18" FontAttributes="Bold" TextColor="#333333" />
+            <Border BackgroundColor="#FFE5F0" StrokeThickness="0" Padding="15">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20" />
+                </Border.StrokeShape>
+
+                <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto" ColumnSpacing="10" RowSpacing="10">
+                    <Border Grid.Column="0" Grid.RowSpan="2" BackgroundColor="#FF99C2" StrokeThickness="0" HeightRequest="180">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="15" />
+                        </Border.StrokeShape>
+                        <Label Text="// Total number of children" TextColor="#33FF00" Padding="15" FontAttributes="Bold" VerticalOptions="Center" />
+                    </Border>
+
+                    <Border Grid.Column="1" Grid.Row="0" BackgroundColor="#33CCFF" StrokeThickness="0" HeightRequest="85">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="15" />
+                        </Border.StrokeShape>
+                        <Label Text="// Total male children" TextColor="#33FF00" Padding="10" FontSize="12" FontAttributes="Bold" />
+                    </Border>
+
+                    <Border Grid.Column="1" Grid.Row="1" BackgroundColor="#E600AC" StrokeThickness="0" HeightRequest="85">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="15" />
+                        </Border.StrokeShape>
+                        <Label Text="// Total female children" TextColor="#33FF00" Padding="10" FontSize="12" FontAttributes="Bold" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <Border BackgroundColor="#E600AC" StrokeThickness="0" HeightRequest="150" Margin="0,0,0,20">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20" />
+                </Border.StrokeShape>
+                <Label Text="// Total Accumulated Fee from this center" TextColor="#33FF00" 
+                       FontAttributes="Bold" Padding="20" FontSize="18" VerticalOptions="Center" />
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>
