@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WorkeaseMAUI.Cdw.Views.TermsAndConditionsView"
+             BackgroundColor="#FFF5F8">
+
+    <Grid RowDefinitions="Auto, *, Auto" Padding="20">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="5" Margin="0,0,0,20">
+            <Label Text="Terms &amp; Conditions" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   TextColor="#FF33CC" />
+            <Label Text="Last updated: May 2026" 
+                   FontSize="12" 
+                   TextColor="Gray" />
+        </VerticalStackLayout>
+
+        <ScrollView Grid.Row="1" Margin="0,0,0,10">
+            <VerticalStackLayout Spacing="20">
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="1. Acceptance of Terms" FontAttributes="Bold" FontSize="16" TextColor="Black"/>
+                    <Label Text="By using Workease, you agree to comply with and be bound by these terms. Please review them carefully." 
+                           TextColor="#555" LineHeight="1.2"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="2. Privacy Policy" FontAttributes="Bold" FontSize="16" TextColor="Black"/>
+                    <Label Text="Your privacy is important to us. We collect data solely to improve your experience within the application, including attendance tracking and health records." 
+                           TextColor="#555" LineHeight="1.2"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="3. User Responsibilities" FontAttributes="Bold" FontSize="16" TextColor="Black"/>
+                    <Label Text="Users are responsible for maintaining the confidentiality of their account information and all activities that occur under their account." 
+                           TextColor="#555" LineHeight="1.2"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="4. Limitation of Liability" FontAttributes="Bold" FontSize="16" TextColor="Black"/>
+                    <Label Text="Workease shall not be liable for any indirect, incidental, or consequential damages resulting from the use or inability to use the service." 
+                           TextColor="#555" LineHeight="1.2"/>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Button Grid.Row="2" 
+                Text="I Understand" 
+                BackgroundColor="#FF33CC" 
+                TextColor="White" 
+                CornerRadius="25" 
+                HeightRequest="50"
+                FontAttributes="Bold"
+                Clicked="OnAcceptClicked"/>
+
+    </Grid>
+</ContentView>

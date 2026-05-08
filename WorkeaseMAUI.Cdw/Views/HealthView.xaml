@@ -26,23 +26,45 @@
                 <Image Grid.Column="2" Source="next_arrow.png" HeightRequest="20" WidthRequest="20" Margin="5,0"/>
             </Grid>
 
-            <Border BackgroundColor="#FFE6F2" StrokeThickness="0" Padding="10">
+            <Border BackgroundColor="#FFE6F2" StrokeThickness="0" Padding="0">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="15" />
                 </Border.StrokeShape>
-                <VerticalStackLayout Spacing="10">
-                    <Label Text="Months" TextColor="White" HorizontalOptions="Center" FontAttributes="Bold" BackgroundColor="#FF66B2" Padding="20,5" WidthRequest="150" HorizontalTextAlignment="Center">
-                        <Label.Clip>
-                            <RoundRectangleGeometry CornerRadius="15" Rect="0,0,150,30"/>
-                        </Label.Clip>
-                    </Label>
+                <VerticalStackLayout Spacing="10" Padding="1,0">
+                    <Border HorizontalOptions="Fill" 
+            StrokeThickness="0"
+            HeightRequest="32">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="10"/>
+                        </Border.StrokeShape>
+                        <Border.Background>
+                            <SolidColorBrush Color="#ff577f"/>
+                        </Border.Background>
 
-                    <Grid ColumnDefinitions="*, *, *, *, *" Padding="5,0">
-                        <Border Grid.Column="0" BackgroundColor="#FF66B2" HeightRequest="45" WidthRequest="45" HorizontalOptions="Center">
+                        <Label Text="Months" 
+               TextColor="White" 
+               FontAttributes="Bold" 
+               FontSize="14"
+               HorizontalTextAlignment="Center"
+               VerticalTextAlignment="Center"/>
+                    </Border>
+
+                    <Grid ColumnDefinitions="*, *, *, *, *" Padding="0,5">
+                        <Border Grid.Column="0" 
+                BackgroundColor="#FF66B2" 
+                HeightRequest="45" 
+                WidthRequest="45" 
+                HorizontalOptions="Center"
+                StrokeThickness="0">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="22.5"/>
                             </Border.StrokeShape>
-                            <Label Text="Feb" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" FontSize="14"/>
+                            <Label Text="Feb" 
+                   TextColor="White" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" 
+                   VerticalOptions="Center" 
+                   FontSize="14"/>
                         </Border>
 
                         <Label Grid.Column="1" Text="Mar" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center" FontSize="14"/>
@@ -57,7 +79,7 @@
         <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Never">
             <VerticalStackLayout Padding="15" Spacing="15">
 
-                <Border BackgroundColor="#FF66B2" StrokeThickness="0" Padding="15">
+                <Border BackgroundColor="#ff577f" StrokeThickness="0" Padding="15">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="15" />
                     </Border.StrokeShape>

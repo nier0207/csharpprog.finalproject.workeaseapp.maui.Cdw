@@ -12,7 +12,7 @@
                 <Image Grid.Column="2" Source="next.png" HeightRequest="25" WidthRequest="25" Margin="5,0"/>
             </Grid>
 
-            <Border BackgroundColor="#FF6699" StrokeThickness="0" HeightRequest="50">
+            <Border BackgroundColor="#ff577f" StrokeThickness="0" HeightRequest="50">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="25" />
                 </Border.StrokeShape>
@@ -55,7 +55,7 @@
                     <RoundRectangle CornerRadius="20" />
                 </Border.StrokeShape>
                 <VerticalStackLayout>
-                    <Border BackgroundColor="#FF6699" StrokeThickness="0" HeightRequest="40">
+                    <Border BackgroundColor="#ff577f" StrokeThickness="0" HeightRequest="40">
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="20,20,0,0" />
                         </Border.StrokeShape>

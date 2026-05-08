@@ -11,7 +11,30 @@ namespace WorkeaseMAUI.Cdw
          
             MainContentArea.Content = new DashboardView();
         }
+        private async void OnMenuClicked(object sender, EventArgs e)
+        {
+          
+            MenuOverlay.IsVisible = true;
+            MenuOverlay.Opacity = 0;
+            MenuPanel.TranslationX = 300;
 
+            
+            await Task.WhenAll(
+                MenuOverlay.FadeTo(1, 300, Easing.CubicOut),
+                MenuPanel.TranslateTo(0, 0, 300, Easing.CubicOut)
+            );
+        }
+
+        private async void OnCloseMenuClicked(object sender, EventArgs e)
+        {
+            
+            await Task.WhenAll(
+                MenuOverlay.FadeTo(0, 250, Easing.CubicIn),
+                MenuPanel.TranslateTo(300, 0, 250, Easing.CubicIn)
+            );
+
+            MenuOverlay.IsVisible = false;
+        }
         private void OnHomeClicked(object sender, EventArgs e)
         {
             MainContentArea.Content = new DashboardView();
@@ -36,6 +59,11 @@ namespace WorkeaseMAUI.Cdw
         private void OnReportsClicked(object sender, EventArgs e)
         {
             MainContentArea.Content = new ReportsView();
+        }
+        private void OnTermsClicked(object sender, EventArgs e)
+        {
+            MainContentArea.Content = new TermsAndConditionsView();
+            OnCloseMenuClicked(sender, e);
         }
     }
 }

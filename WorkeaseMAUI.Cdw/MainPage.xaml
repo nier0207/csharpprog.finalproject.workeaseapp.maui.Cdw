@@ -1,6 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:WorkeaseMAUI.Cdw.Views"
              x:Class="WorkeaseMAUI.Cdw.MainPage"
              BackgroundColor="#FFF5F8"
              Shell.NavBarIsVisible="False">
@@ -11,7 +12,6 @@
             <Border.StrokeShape>
                 <RoundRectangle CornerRadius="0,0,20,20" />
             </Border.StrokeShape>
-
             <Border.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
                     <GradientStop Color="#ff5757" Offset="0.0" />
@@ -24,23 +24,21 @@
                     <Image Source="workease.png" HeightRequest="35" WidthRequest="35" />
                     <Label Text="Workease" TextColor="White" FontAttributes="Bold" FontSize="24" VerticalOptions="Center" />
                 </HorizontalStackLayout>
-                <Image Grid.Column="1" Source="menu.png" HeightRequest="28" WidthRequest="28" VerticalOptions="Center" />
+
+                <Image Grid.Column="1" Source="menu.png" HeightRequest="28" WidthRequest="28" VerticalOptions="Center">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnMenuClicked" />
+                    </Image.GestureRecognizers>
+                </Image>
             </Grid>
         </Border>
 
         <ContentView x:Name="MainContentArea" Grid.Row="1" />
 
-        <Border Grid.Row="2" Margin="20,5,20,15" Padding="10,8" HeightRequest="85" StrokeThickness="0">
+        <Border Grid.Row="2" Margin="15,5,15,5" Padding="5,8" HeightRequest="85" StrokeThickness="0" BackgroundColor="#FF33CC">
             <Border.StrokeShape>
                 <RoundRectangle CornerRadius="40" />
             </Border.StrokeShape>
-
-            <Border.Background>
-                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                  
-                    <GradientStop Color="#ff52e3" Offset="1.0" />
-                </LinearGradientBrush>
-            </Border.Background>
 
             <Grid ColumnDefinitions="*, *, *, *, *">
                 <VerticalStackLayout Grid.Column="0" VerticalOptions="Center" Spacing="2">
@@ -84,5 +82,65 @@
                 </VerticalStackLayout>
             </Grid>
         </Border>
+
+        <Grid x:Name="MenuOverlay" 
+              Grid.RowSpan="3" 
+              IsVisible="False" 
+              BackgroundColor="#80000000">
+
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnCloseMenuClicked" />
+            </Grid.GestureRecognizers>
+
+            <Border x:Name="MenuPanel" 
+                    HorizontalOptions="End" 
+                    WidthRequest="300" 
+                    BackgroundColor="White" 
+                    StrokeThickness="0" 
+                    TranslationX="300">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="30,0,30,0" />
+                </Border.StrokeShape>
+
+                <Grid RowDefinitions="Auto, *">
+                    <Border Grid.Row="0" HeightRequest="170" StrokeThickness="0">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#ff5757" Offset="0.0" />
+                                <GradientStop Color="#ff52e3" Offset="1.0" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <VerticalStackLayout VerticalOptions="End" Padding="20">
+                            <Border StrokeShape="RoundRectangle 35,35,35,35" HeightRequest="70" WidthRequest="70" HorizontalOptions="Start">
+                                <Image Source="profile.jpg" Aspect="AspectFill"/>
+                            </Border>
+                            <Label Text="Maria De Leon" TextColor="White" FontAttributes="Bold" FontSize="20" Margin="0,10,0,0"/>
+                            <Label Text="maria.deleon@workease.ph" TextColor="White" FontSize="12" Opacity="0.8"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <ScrollView Grid.Row="1" Padding="20">
+                        <VerticalStackLayout Spacing="25">
+                            <Label Text="SETTINGS" FontSize="11" FontAttributes="Bold" TextColor="Gray" Margin="0,0,0,10"/>
+
+                            <Label Text="🌐  Translate" FontSize="16" TextColor="Black"/>
+                            <Label Text="🔔  Notifications" FontSize="16" TextColor="Black"/>
+                            <Label Text="🎨  Theme" FontSize="16" TextColor="Black"/>
+
+                            <BoxView Color="#EEEEEE" HeightRequest="1" Margin="0,5"/>
+
+                            <Label Text="📄 Terms &amp; Conditions" 
+       FontSize="16" 
+       TextColor="Black">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnTermsClicked" />
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <Label Text="🚪  Logout" FontSize="16" TextColor="#ff5757" FontAttributes="Bold"/>
+                        </VerticalStackLayout>
+                    </ScrollView>
+                </Grid>
+            </Border>
+        </Grid>
     </Grid>
 </ContentPage>

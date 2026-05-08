@@ -11,35 +11,35 @@ namespace WorkeaseMAUI.Cdw
 
         private async void OnLoginButtonClicked(object sender, EventArgs e)
         {
-            // 1. Kuhanin ang text mula sa entries
+            
             string email = EmailEntry.Text?.Trim();
             string password = PasswordEntry.Text;
 
-            // 2. I-set ang iyong "Correct Credentials"
+            
             string correctEmail = "123";
             string correctPassword = "123";
 
-            // 3. Validation Logic
+           
             if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
             {
-                await DisplayAlert("Kulang sa Input", "Paki-fill up ang Email at Password.", "OK");
+                await DisplayAlert("Input Required", "Paki-fill up ang Email at Password.", "OK");
+                return;
             }
-            else if (email == correctEmail && password == correctPassword)
+
+            if (email == correctEmail && password == correctPassword)
             {
-                // TAMA ANG CREDENTIALS - Proceed to MainPage
+                // SUCCESS - Go to MainPage
                 if (Application.Current != null)
                 {
-                    // Ginagamit natin ang NavigationPage para sa smooth transition
+                    // Ginagamit ang NavigationPage para sa transition
                     Application.Current.MainPage = new NavigationPage(new MainPage());
                 }
             }
             else
             {
-                // MALI ANG CREDENTIALS
-                await DisplayAlert("Login Failed", "Wrong Email and Password. Try Again.", "OK");
-
-                // Optional: I-clear ang password field para malinis
-                PasswordEntry.Text = string.Empty;
+                // FAILED
+                await DisplayAlert("Login Failed", "Mali ang Email o Password.", "OK");
+                PasswordEntry.Text = string.Empty; // Clear password field
             }
         }
     }
