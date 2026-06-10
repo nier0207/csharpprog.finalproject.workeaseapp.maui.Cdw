@@ -1,56 +1,120 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="WorkeaseMAUI.Cdw.Views.AttendanceView">
+             x:Class="WorkeaseMAUI.Cdw.Views.AttendanceView"
+             BackgroundColor="{AppThemeBinding Light=#F8F9FA, Dark=#121212}">
 
     <ScrollView VerticalScrollBarVisibility="Never">
         <VerticalStackLayout Padding="20" Spacing="15">
 
-            <Grid ColumnDefinitions="*, Auto, Auto" Margin="0,10">
-                <Label Text="Attendance Record 2025" FontSize="20" FontAttributes="Bold" TextColor="#333333" VerticalOptions="Center"/>
-                <Image Grid.Column="1" Source="back.png" HeightRequest="25" WidthRequest="25" Margin="5,0"/>
-                <Image Grid.Column="2" Source="next.png" HeightRequest="25" WidthRequest="25" Margin="5,0"/>
+            <Grid ColumnDefinitions="*, Auto, Auto" Margin="0,10" VerticalOptions="Center">
+                <StackLayout Orientation="Horizontal" VerticalOptions="Center">
+                    <Label x:Name="AttendanceTitleLabel"
+                           Text="Attendance Records " 
+                           Margin="0,0,10,0" 
+                           FontSize="20" 
+                           FontAttributes="Bold" 
+                           TextColor="{AppThemeBinding Light=#333333, Dark=White}"/>
+                    <Label Text="{Binding CurrentYearText}" 
+                           FontSize="20" 
+                           FontAttributes="Bold" 
+                           TextColor="#FF6699"/>
+                </StackLayout>
+
+                <Image Grid.Column="1" Source="back_arrow.png" HeightRequest="20" WidthRequest="20" Margin="5,0" VerticalOptions="Center">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding PrevYearCommand}" />
+                    </Image.GestureRecognizers>
+                    <Image.Triggers>
+                        <DataTrigger TargetType="Image" Binding="{Binding CanGoToPrevYear}" Value="False">
+                            <Setter Property="Opacity" Value="0.2" />
+                            <Setter Property="InputTransparent" Value="True" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Image" Binding="{Binding CanGoToPrevYear}" Value="True">
+                            <Setter Property="Opacity" Value="1.0" />
+                            <Setter Property="InputTransparent" Value="False" />
+                        </DataTrigger>
+                    </Image.Triggers>
+                </Image>
+
+                <Image Grid.Column="2" Source="next_arrow.png" HeightRequest="20" WidthRequest="20" Margin="5,0" VerticalOptions="Center">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NextYearCommand}" />
+                    </Image.GestureRecognizers>
+                    <Image.Triggers>
+                        <DataTrigger TargetType="Image" Binding="{Binding CanGoToNextYear}" Value="False">
+                            <Setter Property="Opacity" Value="0.2" />
+                            <Setter Property="InputTransparent" Value="True" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Image" Binding="{Binding CanGoToNextYear}" Value="True">
+                            <Setter Property="Opacity" Value="1.0" />
+                            <Setter Property="InputTransparent" Value="False" />
+                        </DataTrigger>
+                    </Image.Triggers>
+                </Image>
             </Grid>
 
-            <Border BackgroundColor="#ff577f" StrokeThickness="0" HeightRequest="50">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="25" />
-                </Border.StrokeShape>
-                <Label Text="January" TextColor="White" FontAttributes="Bold" FontSize="18" 
-                       HorizontalOptions="Center" VerticalOptions="Center" />
-            </Border>
+            <Grid>
+                <Border BackgroundColor="#ff577f" StrokeThickness="0" HeightRequest="40">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="20" />
+                    </Border.StrokeShape>
+                </Border>
+                <Picker x:Name="MonthPicker" TextColor="White" FontAttributes="Bold" FontSize="14" HorizontalOptions="Fill" VerticalOptions="Center" HorizontalTextAlignment="Center" TitleColor="White" BackgroundColor="Transparent" SelectedIndexChanged="OnMonthPickerChanged" />
+            </Grid>
 
-            <Border BackgroundColor="#FFE5F0" StrokeThickness="0" Padding="10">
+            <Border BackgroundColor="{AppThemeBinding Light=#FFE5F0, Dark=#1E1E24}" StrokeThickness="0" Padding="10">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="15" />
                 </Border.StrokeShape>
                 <VerticalStackLayout Spacing="10">
-                    <Grid ColumnDefinitions="*, *, *, *, *, *, *">
-                        <Label Grid.Column="0" Text="Sun" TextColor="#FF6699" HorizontalOptions="Center" FontSize="12"/>
-                        <Label Grid.Column="1" Text="Mon" TextColor="Gray" HorizontalOptions="Center" FontSize="12"/>
-                        <Label Grid.Column="2" Text="Tue" TextColor="Gray" HorizontalOptions="Center" FontSize="12"/>
-                        <Label Grid.Column="3" Text="Wed" TextColor="Gray" HorizontalOptions="Center" FontSize="12"/>
-                        <Label Grid.Column="4" Text="Thurs" TextColor="Gray" HorizontalOptions="Center" FontSize="12"/>
-                        <Label Grid.Column="5" Text="Fri" TextColor="Gray" HorizontalOptions="Center" FontSize="12"/>
-                        <Label Grid.Column="6" Text="Sat" TextColor="Gray" HorizontalOptions="Center" FontSize="12"/>
-                    </Grid>
-                    <Grid ColumnDefinitions="*, *, *, *, *, *, *">
-                        <Ellipse Grid.Column="0" Fill="#FF6699" HeightRequest="40" WidthRequest="40" HorizontalOptions="Center"/>
-                        <Label Grid.Column="0" Text="1" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
 
-                        <Label Grid.Column="1" Text="2" TextColor="Black" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
-                        <Label Grid.Column="2" Text="3" TextColor="Black" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
-                        <Label Grid.Column="3" Text="4" TextColor="Black" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
-                        <Label Grid.Column="4" Text="5" TextColor="Black" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
-                        <Label Grid.Column="5" Text="6" TextColor="Black" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
-                        <Label Grid.Column="6" Text="7" TextColor="Black" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    <Grid ColumnDefinitions="*, *, *, *, *, *, *">
+                        <Label x:Name="DaySunLabel" Grid.Column="0" Text="Sun" TextColor="#FF6699" HorizontalOptions="Center" FontSize="12"/>
+                        <Label x:Name="DayMonLabel" Grid.Column="1" Text="Mon" TextColor="{AppThemeBinding Light=Gray, Dark=#A0A0A0}" HorizontalOptions="Center" FontSize="12"/>
+                        <Label x:Name="DayTueLabel" Grid.Column="2" Text="Tue" TextColor="{AppThemeBinding Light=Gray, Dark=#A0A0A0}" HorizontalOptions="Center" FontSize="12"/>
+                        <Label x:Name="DayWedLabel" Grid.Column="3" Text="Wed" TextColor="{AppThemeBinding Light=Gray, Dark=#A0A0A0}" HorizontalOptions="Center" FontSize="12"/>
+                        <Label x:Name="DayThuLabel" Grid.Column="4" Text="Thu" TextColor="{AppThemeBinding Light=Gray, Dark=#A0A0A0}" HorizontalOptions="Center" FontSize="12"/>
+                        <Label x:Name="DayFriLabel" Grid.Column="5" Text="Fri" TextColor="{AppThemeBinding Light=Gray, Dark=#A0A0A0}" HorizontalOptions="Center" FontSize="12"/>
+                        <Label x:Name="DaySatLabel" Grid.Column="6" Text="Sat" TextColor="#FF6699" HorizontalOptions="Center" FontSize="12"/>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*, *, *, *, *, *, *" RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto" BindableLayout.ItemsSource="{Binding CurrentDays}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Grid.Row="{Binding Row}" Grid.Column="{Binding Column}" HeightRequest="45" WidthRequest="45">
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnDayTapped" />
+                                    </Grid.GestureRecognizers>
+
+                                    <Grid.Triggers>
+                                        <DataTrigger TargetType="Grid" Binding="{Binding Column}" Value="0">
+                                            <Setter Property="Opacity" Value="0.4" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Grid" Binding="{Binding Column}" Value="6">
+                                            <Setter Property="Opacity" Value="0.4" />
+                                        </DataTrigger>
+                                    </Grid.Triggers>
+
+                                    <Ellipse Fill="#ff577f" HeightRequest="35" WidthRequest="35" IsVisible="{Binding IsSelected}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                    <Ellipse Fill="#FF6699" HeightRequest="35" WidthRequest="35" IsVisible="{Binding IsToday}" HorizontalOptions="Center" VerticalOptions="Center">
+                                        <Ellipse.Triggers>
+                                            <DataTrigger TargetType="Ellipse" Binding="{Binding IsSelected}" Value="True">
+                                                <Setter Property="IsVisible" Value="False" />
+                                            </DataTrigger>
+                                        </Ellipse.Triggers>
+                                    </Ellipse>
+                                    <Label Text="{Binding DayNumber}" TextColor="{Binding LabelColor}" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" InputTransparent="True"/>
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
                     </Grid>
                 </VerticalStackLayout>
             </Border>
 
-            <Label Text="Mark Attendance" FontSize="18" FontAttributes="Bold" TextColor="#333333" Margin="0,10,0,0"/>
+            <Label x:Name="SectionHeaderLabel" Text="Mark Attendance" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#333333, Dark=White}" Margin="0,10,0,0"/>
 
-            <Border BackgroundColor="#FFE5F0" StrokeThickness="0" Padding="0">
+            <Border BackgroundColor="{AppThemeBinding Light=#FFE5F0, Dark=#1E1E24}" StrokeThickness="0" Padding="0">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="20" />
                 </Border.StrokeShape>
@@ -60,47 +124,66 @@
                             <RoundRectangle CornerRadius="20,20,0,0" />
                         </Border.StrokeShape>
                         <Grid ColumnDefinitions="*, Auto, Auto" Margin="15,0">
-                            <Label Text="01/01/2025 10:06:02 AM" TextColor="White" VerticalOptions="Center" FontSize="12" FontAttributes="Bold"/>
-                            <Label Grid.Column="1" Text="Status" TextColor="White" VerticalOptions="Center" Margin="0,0,30,0" FontSize="12"/>
-                            <Label Grid.Column="2" Text="Time" TextColor="White" VerticalOptions="Center" FontSize="12"/>
+                            <Label x:Name="CurrentDateLabel" TextColor="White" VerticalOptions="Center" FontSize="12" FontAttributes="Bold"/>
+                            <Label x:Name="StatusHeaderLabel" Grid.Column="1" Text="Status" TextColor="White" VerticalOptions="Center" Margin="0,0,30,0" FontSize="12"/>
+                            <Label x:Name="CurrentTimeLabel" Grid.Column="2" TextColor="White" VerticalOptions="Center" FontSize="12"/>
                         </Grid>
                     </Border>
 
-                    <VerticalStackLayout Padding="15" Spacing="20">
-                        <Grid ColumnDefinitions="*, Auto, Auto">
-                            <Label Text="Carlsen Jr Onia" TextColor="#333333" FontAttributes="Bold" VerticalOptions="Center"/>
-                            <Border Grid.Column="1" BackgroundColor="#FF3B3B" StrokeThickness="0" Padding="15,5" Margin="0,0,15,0">
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="5"/>
-                                </Border.StrokeShape>
-                                <Label Text="Absent" TextColor="White" FontSize="12" FontAttributes="Bold"/>
-                            </Border>
-                            <Label Grid.Column="2" Text="8:00 AM" TextColor="Gray" VerticalOptions="Center" FontSize="12"/>
-                        </Grid>
-                        <Grid ColumnDefinitions="*, Auto, Auto">
-                            <Label Text="Kristine Mae Bonao" TextColor="#333333" FontAttributes="Bold" VerticalOptions="Center"/>
-                            <Border Grid.Column="1" BackgroundColor="#FF3B3B" StrokeThickness="0" Padding="15,5" Margin="0,0,15,0">
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="5"/>
-                                </Border.StrokeShape>
-                                <Label Text="Absent" TextColor="White" FontSize="12" FontAttributes="Bold"/>
-                            </Border>
-                            <Label Grid.Column="2" Text="8:00 AM" TextColor="Gray" VerticalOptions="Center" FontSize="12"/>
-                        </Grid>
-                        <Grid ColumnDefinitions="*, Auto, Auto">
-                            <Label Text="Kristine Mae Bonao" TextColor="#333333" FontAttributes="Bold" VerticalOptions="Center"/>
-                            <Border Grid.Column="1" BackgroundColor="#FF3B3B" StrokeThickness="0" Padding="15,5" Margin="0,0,15,0">
-                                <Border.StrokeShape>
-                                    <RoundRectangle CornerRadius="5"/>
-                                </Border.StrokeShape>
-                                <Label Text="Absent" TextColor="White" FontSize="12" FontAttributes="Bold"/>
-                            </Border>
-                            <Label Grid.Column="2" Text="8:00 AM" TextColor="Gray" VerticalOptions="Center" FontSize="12"/>
-                        </Grid>
-                    </VerticalStackLayout>
+                    <CollectionView x:Name="AttendanceCollectionView" ItemsSource="{Binding ChildrenAttendance}" Margin="0,5">
+                        <CollectionView.EmptyView>
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Padding="30" Spacing="10">
+                                <Label Text="🔒 Weekend Center Closed" FontAttributes="Bold" FontSize="16" HorizontalTextAlignment="Center" TextColor="Gray"/>
+                                <Label Text="Attendance cannot be recorded on Saturdays or Sundays." FontSize="13" HorizontalTextAlignment="Center" TextColor="Silver"/>
+                            </VerticalStackLayout>
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="*, Auto, Auto" Padding="15,10">
+                                    <Label Text="{Binding ChildFullName}" TextColor="{AppThemeBinding Light=#333333, Dark=White}" FontAttributes="Bold" VerticalOptions="Center"/>
+
+                                    <Border Grid.Column="1" StrokeThickness="0" Padding="15,5" Margin="0,0,15,0" VerticalOptions="Center">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="5"/>
+                                        </Border.StrokeShape>
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnStatusTapped" />
+                                        </Border.GestureRecognizers>
+
+                                        <VisualStateManager.VisualStateGroups>
+                                            <VisualStateGroupList>
+                                                <VisualStateGroup x:Name="CommonStates">
+                                                    <VisualState x:Name="Normal" />
+                                                    <VisualState x:Name="Pressed">
+                                                        <VisualState.Setters>
+                                                            <Setter Property="Opacity" Value="0.6" />
+                                                            <Setter Property="Scale" Value="0.95" />
+                                                        </VisualState.Setters>
+                                                    </VisualState>
+                                                </VisualStateGroup>
+                                            </VisualStateGroupList>
+                                        </VisualStateManager.VisualStateGroups>
+
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding IsPresent}" Value="True">
+                                                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#2ECC71, Dark=#27AE60}" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Border" Binding="{Binding IsPresent}" Value="False">
+                                                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#FF3B3B, Dark=#C0392B}" />
+                                            </DataTrigger>
+                                        </Border.Triggers>
+
+                                        <Label Text="{Binding StatusText}" FontSize="12" FontAttributes="Bold" TextColor="White" InputTransparent="True" />
+                                    </Border>
+
+                                    <Label Grid.Column="2" Text="{Binding AttendanceDate, StringFormat='{0:h:mm tt}'}" TextColor="{AppThemeBinding Light=Gray, Dark=#A0A0A0}" VerticalOptions="Center" FontSize="12"/>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
                 </VerticalStackLayout>
             </Border>
-
         </VerticalStackLayout>
     </ScrollView>
 </ContentView>

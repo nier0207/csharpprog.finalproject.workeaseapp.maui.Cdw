@@ -18,23 +18,17 @@
         <ScrollView>
             <VerticalStackLayout Padding="30,50,30,20" Spacing="0">
 
-                <HorizontalStackLayout Spacing="10" Margin="0,0,0,40">
-                    <Image Source="workease_logo.png" 
-                           HeightRequest="40" 
-                           WidthRequest="40" 
-                           VerticalOptions="Center"/>
-                    <Label Text="Workease" 
-                           TextColor="White" 
-                           FontAttributes="Bold" 
-                           FontSize="28" 
-                           VerticalOptions="Center"/>
-                </HorizontalStackLayout>
+                <Image Source="workeaselogo.png" 
+                       HeightRequest="130" 
+                       HorizontalOptions="Start"
+                       Aspect="AspectFit"
+                       Margin="0,0,0,10"/>
 
                 <Label Text="LOGIN ACCOUNT" 
                        TextColor="White" 
                        FontAttributes="Bold" 
-                       FontSize="32" 
-                       Margin="0,0,0,30"/>
+                       FontSize="28" 
+                       Margin="0,0,0,10"/>
 
                 <Border StrokeThickness="0" 
                         BackgroundColor="#20FFFFFF" 
@@ -67,34 +61,38 @@
                                 <Border.StrokeShape>
                                     <RoundRectangle CornerRadius="10"/>
                                 </Border.StrokeShape>
-                                <Entry x:Name="PasswordEntry" 
-                                       IsPassword="True"
-                                       TextColor="White"
-                                       Margin="15,0"
-                                       VerticalOptions="Center"/>
+
+                                <Grid ColumnDefinitions="*, Auto" Margin="15,0">
+                                    <Entry x:Name="PasswordEntry" 
+                                           Grid.Column="0"
+                                           IsPassword="True"
+                                           TextColor="White"
+                                           VerticalOptions="Center"/>
+
+                                    <ImageButton x:Name="TogglePasswordButton"
+                                                 Grid.Column="1"
+                                                 Source="eye_hidden.png"
+                                                 HeightRequest="24"
+                                                 WidthRequest="24"
+                                                 VerticalOptions="Center"
+                                                 BackgroundColor="Transparent"
+                                                 Padding="0"
+                                                 Clicked="OnTogglePasswordClicked"/>
+                                </Grid>
                             </Border>
                         </VerticalStackLayout>
 
-                        <Grid ColumnDefinitions="Auto, *" Margin="0,5,0,15">
-                            <HorizontalStackLayout Grid.Column="0" Spacing="5" VerticalOptions="Center">
-                                <Border Stroke="White" StrokeThickness="2" BackgroundColor="Transparent" HeightRequest="20" WidthRequest="20">
-                                    <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="3"/>
-                                    </Border.StrokeShape>
-                                </Border>
-                                <Label Text="Remember me" TextColor="White" FontSize="14" Opacity="0.8"/>
-                            </HorizontalStackLayout>
+                        <HorizontalStackLayout Spacing="5" Margin="0,0,0,0" VerticalOptions="Center">
+                            <CheckBox x:Name="RememberMeCheckBox" Color="White" VerticalOptions="Center"/>
+                            <Label Text="Remember me" TextColor="White" FontSize="14" Opacity="0.8" VerticalOptions="Center">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnRememberMeLabelTapped"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
 
-                            <Label Grid.Column="1" 
-                                   Text="Forgot Password?" 
-                                   TextColor="#FF00FF" 
-                                   FontAttributes="Bold" 
-                                   FontSize="14" 
-                                   HorizontalOptions="End" 
-                                   VerticalOptions="Center"/>
-                        </Grid>
-
-                        <Button Text="LOGIN" 
+                        <Button x:Name="LoginButton"
+                                Text="LOGIN" 
                                 BackgroundColor="#FF00FF" 
                                 TextColor="White" 
                                 FontAttributes="Bold" 
@@ -102,7 +100,6 @@
                                 HeightRequest="65" 
                                 CornerRadius="15"
                                 Clicked="OnLoginButtonClicked"/>
-
                     </VerticalStackLayout>
                 </Border>
             </VerticalStackLayout>
@@ -116,5 +113,51 @@
                HorizontalOptions="Start"
                VerticalOptions="End"
                Margin="20,0,0,20"/>
+
+        <Grid x:Name="DialogOverlay" 
+              Grid.RowSpan="2" 
+              BackgroundColor="#B0000000" 
+              IsVisible="False">
+
+            <Border StrokeThickness="0" 
+                    BackgroundColor="White" 
+                    WidthRequest="320" 
+                    VerticalOptions="Center" 
+                    HorizontalOptions="Center" 
+                    Padding="30" 
+                    Margin="20">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20"/>
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="25" HorizontalOptions="Fill">
+
+                    <Label x:Name="SyncStatusLabel" 
+                           Text="Downloading data..." 
+                           TextColor="#2E2E2E" 
+                           FontAttributes="Bold" 
+                           FontSize="20" 
+                           HorizontalOptions="Center" 
+                           HorizontalTextAlignment="Center"/>
+
+                    <ActivityIndicator x:Name="SyncProgressBar" 
+                                       IsRunning="False" 
+                                       Color="#FF00FF" 
+                                       HeightRequest="45" 
+                                       HorizontalOptions="Center"/>
+
+                    <Button x:Name="GetStartedButton"
+                            Text="Get started" 
+                            BackgroundColor="#FF00FF" 
+                            TextColor="White" 
+                            FontAttributes="Bold" 
+                            FontSize="18" 
+                            HeightRequest="55" 
+                            CornerRadius="12"
+                            IsVisible="False"
+                            Clicked="OnGetStartedButtonClicked"/>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
     </Grid>
 </ContentPage>

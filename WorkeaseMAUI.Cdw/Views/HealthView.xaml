@@ -1,140 +1,205 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="WorkeaseMAUI.Cdw.Views.HealthView">
+             xmlns:dtos="clr-namespace:WorkeaseMAUI.Cdw.Dtos"
+             xmlns:helper="clr-namespace:WorkeaseMAUI.Cdw.Helper"
+             x:Class="WorkeaseMAUI.Cdw.Views.HealthView"
+             x:Name="healthViewPage">
 
-    <Grid RowDefinitions="Auto, *">
+    <Grid RowDefinitions="Auto, *" BackgroundColor="{AppThemeBinding Light=Transparent, Dark=#121212}">
 
-        <VerticalStackLayout Grid.Row="0" Padding="15,10,15,0" Spacing="10">
+        <VerticalStackLayout Grid.Row="0" Padding="15,10,15,10" Spacing="10">
 
-            <Border BackgroundColor="White" StrokeThickness="2" Stroke="#FF66B2" HeightRequest="50">
+            <Border BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}" 
+                    StrokeThickness="2" 
+                    Stroke="{AppThemeBinding Light=#FF66B2, Dark=#FF80C0}" 
+                    HeightRequest="50">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="25" />
                 </Border.StrokeShape>
                 <Grid ColumnDefinitions="Auto, *">
-                    <Image Source="search_pink.png" HeightRequest="25" WidthRequest="25" Margin="15,0,10,0" VerticalOptions="Center"/>
-                    <Entry Grid.Column="1" Placeholder="Search Child name or ID..." PlaceholderColor="#FFB3D9" TextColor="Black" VerticalOptions="Center" FontSize="15"/>
+
+                    <Path Grid.Column="0"
+                          Data="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                          Fill="{AppThemeBinding Light=#FF66B2, Dark=#FF80C0}"
+                          Aspect="Uniform"
+                          HeightRequest="22"
+                          WidthRequest="22"
+                          Margin="18,0,8,0"
+                          VerticalOptions="Center"
+                          HorizontalOptions="Center"/>
+
+                    <Entry Grid.Column="1" 
+                           Placeholder="{Binding SearchChildPlaceholderText}" 
+                           PlaceholderColor="{AppThemeBinding Light=#FFB3D9, Dark=#885070}" 
+                           TextColor="{AppThemeBinding Light=Black, Dark=White}" 
+                           Text="{Binding SearchQuery}"
+                           TextChanged="OnSearchQueryChanged"
+                           VerticalOptions="Center" 
+                           FontSize="15"/>
                 </Grid>
             </Border>
 
             <Grid ColumnDefinitions="*, Auto, Auto" Margin="0,5">
                 <HorizontalStackLayout Spacing="5" VerticalOptions="Center">
-                    <Label Text="Health Record" FontSize="18" FontAttributes="Bold" TextColor="Black"/>
-                    <Label Text="2025" FontSize="18" FontAttributes="Bold" TextColor="#FF66B2"/>
+                    <Label Text="{Binding HealthRecordTitleText}" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                    <Label Text="{Binding CurrentYearText}" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#FF66B2, Dark=#FF80C0}"/>
                 </HorizontalStackLayout>
-                <Image Grid.Column="1" Source="back_arrow.png" HeightRequest="20" WidthRequest="20" Margin="5,0"/>
-                <Image Grid.Column="2" Source="next_arrow.png" HeightRequest="20" WidthRequest="20" Margin="5,0"/>
+
+                <Image Grid.Column="1" Source="back_arrow.png" HeightRequest="20" WidthRequest="20" Margin="5,0" VerticalOptions="Center" IsEnabled="{Binding CanGoToPrevYear}">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding PrevYearCommand}" />
+                    </Image.GestureRecognizers>
+                    <Image.Triggers>
+                        <Trigger TargetType="Image" Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.35" />
+                        </Trigger>
+                    </Image.Triggers>
+                </Image>
+
+                <Image Grid.Column="2" Source="next_arrow.png" HeightRequest="20" WidthRequest="20" Margin="5,0" VerticalOptions="Center" IsEnabled="{Binding CanGoToNextYear}">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NextYearCommand}" />
+                    </Image.GestureRecognizers>
+                    <Image.Triggers>
+                        <Trigger TargetType="Image" Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.35" />
+                        </Trigger>
+                    </Image.Triggers>
+                </Image>
             </Grid>
 
-            <Border BackgroundColor="#FFE6F2" StrokeThickness="0" Padding="0">
+            <Border BackgroundColor="{AppThemeBinding Light=#FFE6F2, Dark=#2D1B25}" StrokeThickness="0" Padding="0,5">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="15" />
                 </Border.StrokeShape>
-                <VerticalStackLayout Spacing="10" Padding="1,0">
-                    <Border HorizontalOptions="Fill" 
-            StrokeThickness="0"
-            HeightRequest="32">
+                <VerticalStackLayout Spacing="5">
+
+                    <Border HorizontalOptions="Fill" StrokeThickness="0" HeightRequest="32" Margin="1,0">
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10"/>
                         </Border.StrokeShape>
                         <Border.Background>
-                            <SolidColorBrush Color="#ff577f"/>
+                            <SolidColorBrush Color="{AppThemeBinding Light=#ff577f, Dark=#D8436B}"/>
                         </Border.Background>
-
-                        <Label Text="Months" 
-               TextColor="White" 
-               FontAttributes="Bold" 
-               FontSize="14"
-               HorizontalTextAlignment="Center"
-               VerticalTextAlignment="Center"/>
+                        <Label Text="{Binding MonthsHeaderText}" 
+                               TextColor="White" 
+                               FontAttributes="Bold" 
+                               FontSize="14"
+                               HorizontalTextAlignment="Center"
+                               VerticalTextAlignment="Center"/>
                     </Border>
 
-                    <Grid ColumnDefinitions="*, *, *, *, *" Padding="0,5">
-                        <Border Grid.Column="0" 
-                BackgroundColor="#FF66B2" 
-                HeightRequest="45" 
-                WidthRequest="45" 
-                HorizontalOptions="Center"
-                StrokeThickness="0">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="22.5"/>
-                            </Border.StrokeShape>
-                            <Label Text="Feb" 
-                   TextColor="White" 
-                   FontAttributes="Bold" 
-                   HorizontalOptions="Center" 
-                   VerticalOptions="Center" 
-                   FontSize="14"/>
-                        </Border>
+                    <CollectionView ItemsSource="{Binding MonthsList}" ItemsLayout="HorizontalList" HorizontalScrollBarVisibility="Never" HeightRequest="55">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="helper:MonthHelper">
+                                <Grid WidthRequest="70" Padding="5,0">
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnMonthSelected"/>
+                                    </Grid.GestureRecognizers>
 
-                        <Label Grid.Column="1" Text="Mar" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center" FontSize="14"/>
-                        <Label Grid.Column="2" Text="Apr" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center" FontSize="14"/>
-                        <Label Grid.Column="3" Text="May" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center" FontSize="14"/>
-                        <Label Grid.Column="4" Text="June" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center" FontSize="14"/>
-                    </Grid>
+                                    <Border BackgroundColor="Transparent" HeightRequest="45" WidthRequest="45" HorizontalOptions="Center" VerticalOptions="Center" StrokeThickness="0">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="22.5"/>
+                                        </Border.StrokeShape>
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#FF66B2, Dark=#FF80C0}" />
+                                            </DataTrigger>
+                                        </Border.Triggers>
+
+                                        <Label Text="{Binding MonthAbbreviation}" TextColor="{AppThemeBinding Light=Black, Dark=White}" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" FontSize="14">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
+                                                    <Setter Property="TextColor" Value="White" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
                 </VerticalStackLayout>
             </Border>
         </VerticalStackLayout>
 
-        <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Never">
-            <VerticalStackLayout Padding="15" Spacing="15">
-
-                <Border BackgroundColor="#ff577f" StrokeThickness="0" Padding="15">
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="15" />
-                    </Border.StrokeShape>
-
-                    <VerticalStackLayout Spacing="2">
-                        <Label Text="Monday February 12, 2025" TextColor="White" FontSize="16" FontAttributes="Bold"/>
-                        <Label Text="Reneir Jr Rafols" TextColor="#FFCCEA" FontSize="12" Margin="0,0,0,5"/>
-
-                        <Label Text="Health" TextColor="White" FontSize="14" FontAttributes="Bold" Margin="0,5,0,0"/>
-
-                        <Grid ColumnDefinitions="*, Auto" Margin="0,2">
-                            <Label Text="Height" TextColor="White" FontSize="12"/>
-                            <Label Grid.Column="1" Text="98.07 cm" TextColor="White" FontSize="12" FontAttributes="Bold"/>
-                        </Grid>
-
-                        <Grid ColumnDefinitions="*, Auto" Margin="0,2">
-                            <Label Text="Weight" TextColor="White" FontSize="12"/>
-                            <Label Grid.Column="1" Text="24.98 kg" TextColor="White" FontSize="12" FontAttributes="Bold"/>
-                        </Grid>
-
-                        <Border BackgroundColor="#33FF00" StrokeThickness="0" Padding="10,5" Margin="0,5,0,0">
+        <CollectionView Grid.Row="1" ItemsSource="{Binding ChildrenHealthRecords}" VerticalScrollBarVisibility="Never" RemainingItemsThreshold="2" Margin="0,5">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="12"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.Header>
+                <Grid HeightRequest="5"/>
+            </CollectionView.Header>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="dtos:HealthWithChildDto">
+                    <Grid Padding="15,0">
+                        <Border BackgroundColor="{AppThemeBinding Light=#ff577f, Dark=#361E26}" StrokeThickness="0" Padding="15">
                             <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="5" />
+                                <RoundRectangle CornerRadius="15" />
                             </Border.StrokeShape>
-                            <Grid ColumnDefinitions="*, Auto">
-                                <Label Text="BMI" TextColor="Black" FontAttributes="Bold" FontSize="14" VerticalOptions="Center"/>
-                                <Label Grid.Column="1" Text="18.9" TextColor="Black" FontAttributes="Bold" FontSize="14" VerticalOptions="Center"/>
-                            </Grid>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnHealthRecordTapped"/>
+                            </Border.GestureRecognizers>
+
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding HealthRecordDate, StringFormat='{0:MMMM dd, yyyy}'}" TextColor="White" FontSize="16" FontAttributes="Bold"/>
+                                <Label Text="{Binding ChildFullName}" TextColor="{AppThemeBinding Light=#FFCCEA, Dark=#FF99D6}" FontSize="12" Margin="0,0,0,5"/>
+
+                                <Label Text="{Binding BindingContext.HealthMetricsTitleText, Source={x:Reference healthViewPage}}" TextColor="White" FontSize="14" FontAttributes="Bold" Margin="0,5,0,0"/>
+
+                                <Grid ColumnDefinitions="*, Auto" Margin="0,2">
+                                    <Label Text="{Binding BindingContext.HeightLabelText, Source={x:Reference healthViewPage}}" TextColor="White" FontSize="12"/>
+                                    <Label Grid.Column="1" Text="{Binding HealthHeightCm, StringFormat='{0} cm'}" TextColor="White" FontSize="12" FontAttributes="Bold"/>
+                                </Grid>
+
+                                <Grid ColumnDefinitions="*, Auto" Margin="0,2">
+                                    <Label Text="{Binding BindingContext.WeightLabelText, Source={x:Reference healthViewPage}}" TextColor="White" FontSize="12"/>
+                                    <Label Grid.Column="1" Text="{Binding HealthWeightKg, StringFormat='{0} kg'}" TextColor="White" FontSize="12" FontAttributes="Bold"/>
+                                </Grid>
+
+                                <Border BackgroundColor="{AppThemeBinding Light=LightGray, Dark=#222222}" StrokeThickness="0" Padding="10,5" Margin="0,5,0,0">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="5" />
+                                    </Border.StrokeShape>
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding BmiStatus}" Value="Underweight">
+                                            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=OrangeRed, Dark=#D32F2F}" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Border" Binding="{Binding BmiStatus}" Value="Normal">
+                                            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=Lime, Dark=#388E3C}" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Border" Binding="{Binding BmiStatus}" Value="Overweight">
+                                            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=Red, Dark=#B71C1C}" />
+                                        </DataTrigger>
+                                    </Border.Triggers>
+
+                                    <Grid ColumnDefinitions="*, Auto, Auto">
+                                        <Label Grid.Column="0" Text="{Binding BindingContext.BmiStatusLabelText, Source={x:Reference healthViewPage}}" TextColor="{AppThemeBinding Light=Black, Dark=White}" FontAttributes="Bold" FontSize="14" VerticalOptions="Center"/>
+                                        <Label Grid.Column="1" Text="{Binding BmiStatus}" TextColor="{AppThemeBinding Light=Black, Dark=White}" FontSize="13" Margin="0,0,10,0" VerticalOptions="Center"/>
+                                        <Label Grid.Column="2" Text="{Binding Bmi}" TextColor="{AppThemeBinding Light=Black, Dark=White}" FontAttributes="Bold" FontSize="14" VerticalOptions="Center"/>
+                                    </Grid>
+                                </Border>
+                            </VerticalStackLayout>
                         </Border>
-                    </VerticalStackLayout>
-                </Border>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.Footer>
+                <Grid HeightRequest="80"/>
+            </CollectionView.Footer>
+        </CollectionView>
 
-            </VerticalStackLayout>
-        </ScrollView>
-
-        <Border Grid.Row="1" 
-        BackgroundColor="#FF33CC" 
-        HeightRequest="60" 
-        WidthRequest="60" 
-        StrokeThickness="0"
-        HorizontalOptions="End" 
-        VerticalOptions="End" 
-        Margin="0,0,20,1" 
-        TranslationY="-20">
-
-            <Border.StrokeShape>
-                <RoundRectangle CornerRadius="30" />
-            </Border.StrokeShape>
-
-            <Label Text="+" 
-           TextColor="White" 
-           FontSize="35" 
-           FontAttributes="Bold" 
-           HorizontalOptions="Center" 
-           VerticalOptions="Center"/>
-        </Border>
+        <Grid Grid.Row="1" InputTransparent="True" CascadeInputTransparent="False">
+            <Border BackgroundColor="{AppThemeBinding Light=#FF33CC, Dark=#E600AC}" HeightRequest="60" WidthRequest="60" StrokeThickness="0" HorizontalOptions="End" VerticalOptions="End" Margin="0,0,20,20" InputTransparent="False">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="30" />
+                </Border.StrokeShape>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnAddHealthRecordClicked"/>
+                </Border.GestureRecognizers>
+                <Label Text="+" TextColor="White" FontSize="35" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" InputTransparent="True"/>
+            </Border>
+        </Grid>
     </Grid>
 </ContentView>

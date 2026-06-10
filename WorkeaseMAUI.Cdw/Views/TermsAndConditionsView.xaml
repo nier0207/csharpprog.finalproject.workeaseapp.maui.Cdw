@@ -2,51 +2,55 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="WorkeaseMAUI.Cdw.Views.TermsAndConditionsView"
-             BackgroundColor="#FFF5F8">
+             x:Name="thisTermsView"
+             BackgroundColor="{AppThemeBinding Light=#FFF5F8, Dark=#121212}">
 
     <Grid RowDefinitions="Auto, *, Auto" Padding="20">
 
         <VerticalStackLayout Grid.Row="0" Spacing="5" Margin="0,0,0,20">
-            <Label Text="Terms &amp; Conditions" 
+            <Label x:Name="TermsTitleLabel"
+                   Text="Terms &amp; Conditions" 
                    FontSize="24" 
                    FontAttributes="Bold" 
                    TextColor="#FF33CC" />
-            <Label Text="Last updated: May 2026" 
+            <Label x:Name="TermsLastUpdatedLabel"
+                   Text="Last updated: May 2026" 
                    FontSize="12" 
-                   TextColor="Gray" />
+                   TextColor="{AppThemeBinding Light=Gray, Dark=#A0A0A0}" />
         </VerticalStackLayout>
 
-        <ScrollView Grid.Row="1" Margin="0,0,0,10">
+        <ScrollView Grid.Row="1" Margin="0,0,0,10" VerticalScrollBarVisibility="Never">
             <VerticalStackLayout Spacing="20">
 
                 <VerticalStackLayout Spacing="10">
-                    <Label Text="1. Acceptance of Terms" FontAttributes="Bold" FontSize="16" TextColor="Black"/>
-                    <Label Text="By using Workease, you agree to comply with and be bound by these terms. Please review them carefully." 
-                           TextColor="#555" LineHeight="1.2"/>
+                    <Label x:Name="Sec1Header" Text="1. Acceptance of Terms" FontAttributes="Bold" FontSize="16" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                    <Label x:Name="Sec1Body" Text="By using Workease, you agree to comply with and be bound by these terms. Please review them carefully." 
+                           TextColor="{AppThemeBinding Light=#555555, Dark=#CCCCCC}" LineHeight="1.2"/>
                 </VerticalStackLayout>
 
                 <VerticalStackLayout Spacing="10">
-                    <Label Text="2. Privacy Policy" FontAttributes="Bold" FontSize="16" TextColor="Black"/>
-                    <Label Text="Your privacy is important to us. We collect data solely to improve your experience within the application, including attendance tracking and health records." 
-                           TextColor="#555" LineHeight="1.2"/>
+                    <Label x:Name="Sec2Header" Text="2. Privacy Policy" FontAttributes="Bold" FontSize="16" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                    <Label x:Name="Sec2Body" Text="Your privacy is important to us. We collect data solely to improve your experience within the application, including attendance tracking and health records." 
+                           TextColor="{AppThemeBinding Light=#555555, Dark=#CCCCCC}" LineHeight="1.2"/>
                 </VerticalStackLayout>
 
                 <VerticalStackLayout Spacing="10">
-                    <Label Text="3. User Responsibilities" FontAttributes="Bold" FontSize="16" TextColor="Black"/>
-                    <Label Text="Users are responsible for maintaining the confidentiality of their account information and all activities that occur under their account." 
-                           TextColor="#555" LineHeight="1.2"/>
+                    <Label x:Name="Sec3Header" Text="3. User Responsibilities" FontAttributes="Bold" FontSize="16" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                    <Label x:Name="Sec3Body" Text="Users are responsible for maintaining the confidentiality of their account information and all activities that occur under their account." 
+                           TextColor="{AppThemeBinding Light=#555555, Dark=#CCCCCC}" LineHeight="1.2"/>
                 </VerticalStackLayout>
 
                 <VerticalStackLayout Spacing="10">
-                    <Label Text="4. Limitation of Liability" FontAttributes="Bold" FontSize="16" TextColor="Black"/>
-                    <Label Text="Workease shall not be liable for any indirect, incidental, or consequential damages resulting from the use or inability to use the service." 
-                           TextColor="#555" LineHeight="1.2"/>
+                    <Label x:Name="Sec4Header" Text="4. Limitation of Liability" FontAttributes="Bold" FontSize="16" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                    <Label x:Name="Sec4Body" Text="Workease shall not be liable for any indirect, incidental, or consequential damages resulting from the use or inability to use the service." 
+                           TextColor="{AppThemeBinding Light=#555555, Dark=#CCCCCC}" LineHeight="1.2"/>
                 </VerticalStackLayout>
 
             </VerticalStackLayout>
         </ScrollView>
 
         <Button Grid.Row="2" 
+                x:Name="AcceptTermsButton"
                 Text="I Understand" 
                 BackgroundColor="#FF33CC" 
                 TextColor="White" 

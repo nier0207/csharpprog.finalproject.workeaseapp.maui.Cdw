@@ -1,131 +1,288 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="WorkeaseMAUI.Cdw.Views.FeeView">
+             xmlns:dtos="clr-namespace:WorkeaseMAUI.Cdw.Dtos"
+             xmlns:Views="clr-namespace:WorkeaseMAUI.Cdw.Views"
+             x:Class="WorkeaseMAUI.Cdw.Views.FeeView"
+             x:Name="feeViewPage"
+             BackgroundColor="{AppThemeBinding Light=#FBFBFB, Dark=#121212}">
 
-    <Grid RowDefinitions="Auto, *">
-        <VerticalStackLayout Grid.Row="0" Padding="15,20,15,0" Spacing="15">
+    <Grid RowDefinitions="Auto, *, Auto">
+
+        <VerticalStackLayout Grid.Row="0" Padding="15,10,15,10" Spacing="10">
+
+            <Border BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}" 
+                    StrokeThickness="2" 
+                    Stroke="{AppThemeBinding Light=#FF66B2, Dark=#FF80C0}" 
+                    HeightRequest="50">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="25" />
+                </Border.StrokeShape>
+                <Grid ColumnDefinitions="Auto, *">
+                    <Path Grid.Column="0"
+                          Data="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                          Fill="{AppThemeBinding Light=#FF66B2, Dark=#FF80C0}"
+                          Aspect="Uniform"
+                          HeightRequest="22"
+                          WidthRequest="22"
+                          Margin="18,0,8,0"
+                          VerticalOptions="Center"
+                          HorizontalOptions="Center"/>
+
+                    <Entry Grid.Column="1" 
+                           Placeholder="{Binding SearchChildPlaceholderText}" 
+                           PlaceholderColor="{AppThemeBinding Light=#FFB3D9, Dark=#6B4E5E}" 
+                           TextColor="{AppThemeBinding Light=Black, Dark=White}" 
+                           Text="{Binding SearchQuery}"
+                           TextChanged="OnSearchQueryChanged"
+                           VerticalOptions="Center" 
+                           FontSize="15"/>
+                </Grid>
+            </Border>
 
             <Grid ColumnDefinitions="*, Auto, Auto" Margin="0,5">
                 <HorizontalStackLayout Spacing="5" VerticalOptions="Center">
-                    <Label Text="Fee Record" FontSize="20" FontAttributes="Bold" TextColor="Black"/>
-                    <Label Text="2025" FontSize="20" FontAttributes="Bold" TextColor="#FF66B2"/>
+                    <Label Text="{Binding FeeRecordTitleText}" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                    <Label Text="{Binding CurrentYearText}" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#FF66B2, Dark=#FF80C0}"/>
                 </HorizontalStackLayout>
-                <Image Grid.Column="1" Source="back_arrow.png" HeightRequest="20" WidthRequest="20" Margin="5,0"/>
-                <Image Grid.Column="2" Source="next_arrow.png" HeightRequest="20" WidthRequest="20" Margin="5,0"/>
+
+                <Image Grid.Column="1" 
+                       Source="back_arrow.png" 
+                       HeightRequest="20" 
+                       WidthRequest="20" 
+                       Margin="5,0" 
+                       VerticalOptions="Center"
+                       IsEnabled="{Binding CanGoToPrevYear}">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding PrevYearCommand}" />
+                    </Image.GestureRecognizers>
+                    <Image.Triggers>
+                        <Trigger TargetType="Image" Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.35" />
+                        </Trigger>
+                    </Image.Triggers>
+                </Image>
+
+                <Image Grid.Column="2" 
+                       Source="next_arrow.png" 
+                       HeightRequest="20" 
+                       WidthRequest="20" 
+                       Margin="5,0" 
+                       VerticalOptions="Center"
+                       IsEnabled="{Binding CanGoToNextYear}">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NextYearCommand}" />
+                    </Image.GestureRecognizers>
+                    <Image.Triggers>
+                        <Trigger TargetType="Image" Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.35" />
+                        </Trigger>
+                    </Image.Triggers>
+                </Image>
             </Grid>
 
-            <Border BackgroundColor="#FFE6F2" StrokeThickness="0" Padding="0">
+            <Border BackgroundColor="{AppThemeBinding Light=#FFE6F2, Dark=#2A1B24}" StrokeThickness="0" Padding="0,5">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="15" />
                 </Border.StrokeShape>
-                <VerticalStackLayout Spacing="10" Padding="1,0">
-                    <Border HorizontalOptions="Fill" 
-            StrokeThickness="0"
-            HeightRequest="32">
+                <VerticalStackLayout Spacing="5">
+
+                    <Border HorizontalOptions="Fill" StrokeThickness="0" HeightRequest="32" Margin="1,0">
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="10"/>
                         </Border.StrokeShape>
                         <Border.Background>
-                            <SolidColorBrush Color="#ff577f"/>
+                            <SolidColorBrush Color="{AppThemeBinding Light=#ff577f, Dark=#E64A72}"/>
                         </Border.Background>
-
-                        <Label Text="Months" 
-               TextColor="White" 
-               FontAttributes="Bold" 
-               FontSize="14"
-               HorizontalTextAlignment="Center"
-               VerticalTextAlignment="Center"/>
+                        <Label Text="{Binding MonthsHeaderText}" 
+                               TextColor="White" 
+                               FontAttributes="Bold" 
+                               FontSize="14"
+                               HorizontalTextAlignment="Center"
+                               VerticalTextAlignment="Center"/>
                     </Border>
 
-                    <Grid ColumnDefinitions="*, *, *, *, *" Padding="0,5">
-                        <Border Grid.Column="0" 
-                BackgroundColor="#FF66B2" 
-                HeightRequest="45" 
-                WidthRequest="45" 
-                HorizontalOptions="Center"
-                StrokeThickness="0">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="22.5"/>
-                            </Border.StrokeShape>
-                            <Label Text="Feb" 
-                   TextColor="White" 
-                   FontAttributes="Bold" 
-                   HorizontalOptions="Center" 
-                   VerticalOptions="Center" 
-                   FontSize="14"/>
-                        </Border>
+                    <CollectionView ItemsSource="{Binding MonthsList}" 
+                                    ItemsLayout="HorizontalList"
+                                    HorizontalScrollBarVisibility="Never"
+                                    HeightRequest="55">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid WidthRequest="70" Padding="5,0">
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={x:Reference feeViewPage}, Path=BindingContext.SelectMonthCommand}"
+                                                              CommandParameter="{Binding .}"/>
+                                    </Grid.GestureRecognizers>
 
-                        <Label Grid.Column="1" Text="Mar" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center" FontSize="14"/>
-                        <Label Grid.Column="2" Text="Apr" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center" FontSize="14"/>
-                        <Label Grid.Column="3" Text="May" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center" FontSize="14"/>
-                        <Label Grid.Column="4" Text="June" TextColor="Black" HorizontalOptions="Center" VerticalOptions="Center" FontSize="14"/>
-                    </Grid>
+                                    <Border BackgroundColor="Transparent" 
+                                            HeightRequest="45" 
+                                            WidthRequest="45" 
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Center"
+                                            StrokeThickness="0">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="22.5"/>
+                                        </Border.StrokeShape>
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#FF66B2, Dark=#FF80C0}" />
+                                            </DataTrigger>
+                                        </Border.Triggers>
+
+                                        <Label Text="{Binding MonthAbbreviation}" 
+                                               TextColor="{AppThemeBinding Light=Black, Dark=White}" 
+                                               FontAttributes="Bold" 
+                                               HorizontalOptions="Center" 
+                                               VerticalOptions="Center" 
+                                               FontSize="14">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
+                                                    <Setter Property="TextColor" Value="{AppThemeBinding Light=White, Dark=#121212}" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
                 </VerticalStackLayout>
             </Border>
         </VerticalStackLayout>
 
-        <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Never">
-            <VerticalStackLayout Padding="15" Spacing="10">
-                <Label Text="Mark Attendance" FontSize="18" FontAttributes="Bold" TextColor="Black" Margin="0,5"/>
+        <Grid Grid.Row="1" RowDefinitions="Auto, *" Padding="15,5,15,5">
 
-                <Border BackgroundColor="#FFE6F2" StrokeThickness="0" Padding="0">
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="15" />
-                    </Border.StrokeShape>
-                    <VerticalStackLayout>
-                        <Border BackgroundColor="#ff577f" HeightRequest="40" StrokeThickness="0">
+            <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0,5">
+                <Label Grid.Column="0" 
+                       Text="{Binding FeeRecordTitleText}" 
+                       FontSize="18" 
+                       FontAttributes="Bold" 
+                       TextColor="{AppThemeBinding Light=Black, Dark=White}" 
+                       VerticalOptions="Center"/>
+
+                <Label Grid.Column="1" 
+                       Text="{Binding CurrentTimeText}" 
+                       TextColor="{AppThemeBinding Light=#FF66B2, Dark=#FF80C0}" 
+                       FontSize="12" 
+                       FontAttributes="Bold" 
+                       VerticalOptions="Center"/>
+            </Grid>
+
+            <CollectionView Grid.Row="1"
+                            ItemsSource="{Binding CenterSummary.ChildSummaries}"
+                            VerticalScrollBarVisibility="Never">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="12"/>
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="dtos:FeeChildSummaryLocalDto">
+
+                        <Border BackgroundColor="{AppThemeBinding Light=#FFE6F2, Dark=#1E161B}" StrokeThickness="0" Padding="0">
                             <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="15,15,0,0" />
+                                <RoundRectangle CornerRadius="15" />
                             </Border.StrokeShape>
-                            <Grid ColumnDefinitions="2*, *, *, *" Padding="10,0">
-                                <Label Text="01/01/2025 10:06:02 AM" TextColor="White" FontSize="11" FontAttributes="Bold" VerticalOptions="Center"/>
-                                <Label Grid.Column="1" Text="Amount" TextColor="White" FontSize="11" HorizontalOptions="Center" VerticalOptions="Center"/>
-                                <Label Grid.Column="2" Text="Status" TextColor="White" FontSize="11" HorizontalOptions="Center" VerticalOptions="Center"/>
-                                <Label Grid.Column="3" Text="Time" TextColor="White" FontSize="11" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Grid>
+
+                            <VerticalStackLayout>
+                                <Border BackgroundColor="{AppThemeBinding Light=#ff577f, Dark=#E64A72}" HeightRequest="40" StrokeThickness="0">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="15,15,0,0" />
+                                    </Border.StrokeShape>
+                                    <Grid Padding="12,0">
+                                        <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                                            <Label Text="{Binding ChildFullName}" TextColor="White" FontSize="13" FontAttributes="Bold"/>
+                                            <Label Text="•" TextColor="{AppThemeBinding Light=#FFB3D9, Dark=#FFB3D9}" FontSize="12" VerticalOptions="Center"/>
+                                            <HorizontalStackLayout Spacing="3">
+                                                <Label Text="{Binding BindingContext.GenderLabelText, Source={RelativeSource AncestorType={x:Type ContentView}}}" TextColor="{AppThemeBinding Light=#FFB3D9, Dark=#F9D5E5}" FontSize="11" FontAttributes="Bold" VerticalOptions="Center"/>
+                                                <Label Text="{Binding ChildGender}" TextColor="White" FontSize="11" FontAttributes="Bold" VerticalOptions="Center"/>
+                                            </HorizontalStackLayout>
+                                        </HorizontalStackLayout>
+                                    </Grid>
+                                </Border>
+
+                                <Grid ColumnDefinitions="2*, *, *, *" Padding="12,15">
+                                    <Label Text="{Binding ChildFullName}" TextColor="{AppThemeBinding Light=Black, Dark=White}" FontSize="13" FontAttributes="Bold" VerticalOptions="Center"/>
+                                    <Label Grid.Column="1" Text="{Binding TotalRemainingDisplay, FallbackValue='₱0.00'}" TextColor="{AppThemeBinding Light=#27AE60, Dark=#2ECC71}" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                                    <Border Grid.Column="2" Padding="10,4" HorizontalOptions="Center" VerticalOptions="Center" StrokeThickness="0" BackgroundColor="{Binding StatusColor}">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="6"/>
+                                        </Border.StrokeShape>
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding Source={x:Reference feeViewPage}, Path=BindingContext.UpdateStatusCdwCommand}" CommandParameter="{Binding .}"/>
+                                        </Border.GestureRecognizers>
+
+                                        <VerticalStackLayout Spacing="0" HorizontalOptions="Center">
+                                            <Label Text="{Binding StatusLabel}" TextColor="White" FontSize="11" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                            <Label TextColor="White" FontSize="9" HorizontalOptions="Center" Opacity="0.8">
+                                                <Label.Triggers>
+                                                    <DataTrigger TargetType="Label" Binding="{Binding CurrentFeeIsPaid}" Value="False">
+                                                        <Setter Property="Text" Value="{Binding BindingContext.TapToPayText, Source={RelativeSource AncestorType={x:Type ContentView}}}"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger TargetType="Label" Binding="{Binding CurrentFeeIsPaid}" Value="True">
+                                                        <Setter Property="Text" Value=""/>
+                                                    </DataTrigger>
+                                                </Label.Triggers>
+                                            </Label>
+                                        </VerticalStackLayout>
+                                    </Border>
+
+                                    <VerticalStackLayout Grid.Column="3" VerticalOptions="Center" HorizontalOptions="Center">
+                                        <Label Text="Receipt No" TextColor="{AppThemeBinding Light=#7F8C8D, Dark=#AAB7B8}" FontSize="9" HorizontalOptions="Center"/>
+                                        <Label Text="{Binding FeeRecordReceiptNo, TargetNullValue='N/A', FallbackValue='N/A'}" TextColor="{AppThemeBinding Light=Black, Dark=White}" FontSize="11" FontAttributes="Bold" HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </VerticalStackLayout>
                         </Border>
 
-                        <VerticalStackLayout Padding="10,15" Spacing="20">
-                            <Grid ColumnDefinitions="2*, *, *, *">
-                                <Label Text="Carlsen Jr Onia" TextColor="Black" FontSize="12" FontAttributes="Bold" VerticalOptions="Center"/>
-                                <Label Grid.Column="1" Text="₱100.00" TextColor="#33FF00" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
-                                <Border Grid.Column="2" BackgroundColor="#33FF00" Padding="12,4" HorizontalOptions="Center">
-                                    <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="5"/>
-                                    </Border.StrokeShape>
-                                    <Label Text="Paid" TextColor="White" FontSize="11" FontAttributes="Bold"/>
-                                </Border>
-                                <Label Grid.Column="3" Text="8:00 AM" TextColor="Black" FontSize="11" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
 
-                            <Grid ColumnDefinitions="2*, *, *, *">
-                                <Label Text="Kristine Mae Bonao" TextColor="Black" FontSize="12" FontAttributes="Bold" VerticalOptions="Center"/>
-                                <Label Grid.Column="1" Text="₱200.00" TextColor="#33FF00" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
-                                <Border Grid.Column="2" BackgroundColor="#FF3B3B" Padding="12,4" HorizontalOptions="Center">
-                                    <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="5"/>
-                                    </Border.StrokeShape>
-                                    <Label Text="Unpaid" TextColor="White" FontSize="11" FontAttributes="Bold"/>
-                                </Border>
-                                <Label Grid.Column="3" Text="8:00 AM" TextColor="Black" FontSize="11" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Grid>
+        <Border Grid.Row="2" 
+                BackgroundColor="Transparent" 
+                StrokeThickness="1" 
+                Stroke="{AppThemeBinding Light=#FFE6F2, Dark=Transparent}" 
+                Padding="15,12" 
+                Margin="0,5,0,0">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="20,20,0,0" />
+            </Border.StrokeShape>
 
-                            <Grid ColumnDefinitions="2*, *, *, *">
-                                <Label Text="Kristine Mae Bonao" TextColor="Black" FontSize="12" FontAttributes="Bold" VerticalOptions="Center"/>
-                                <Label Grid.Column="1" Text="₱100.00" TextColor="#33FF00" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
-                                <Border Grid.Column="2" BackgroundColor="#FF3B3B" Padding="12,4" HorizontalOptions="Center">
-                                    <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="5"/>
-                                    </Border.StrokeShape>
-                                    <Label Text="Unpaid" TextColor="White" FontSize="11" FontAttributes="Bold"/>
-                                </Border>
-                                <Label Grid.Column="3" Text="8:00 AM" TextColor="Black" FontSize="11" HorizontalOptions="Center" VerticalOptions="Center"/>
-                            </Grid>
-                        </VerticalStackLayout>
+            <Grid ColumnDefinitions="*, *, *" ColumnSpacing="10">
+
+                <Border Grid.Column="0" BackgroundColor="{AppThemeBinding Light=#E8F8F5, Dark=#0E2A22}" StrokeThickness="0" Padding="10,8">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12"/>
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                        <Label Text="{Binding OverallPaidText}" FontSize="11" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#16A085, Dark=#1ABC9C}" HorizontalOptions="Center"/>
+                        <Label Text="{Binding CenterSummary.OverallTotalPaidDisplay, FallbackValue='₱0.00'}" FontSize="15" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#27AE60, Dark=#2ECC71}" HorizontalOptions="Center"/>
                     </VerticalStackLayout>
                 </Border>
-            </VerticalStackLayout>
-        </ScrollView>
+
+                <Border Grid.Column="1" BackgroundColor="{AppThemeBinding Light=#FDEDEC, Dark=#3A1412}" StrokeThickness="0" Padding="10,8">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12"/>
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                        <Label Text="{Binding OverallOverdueText}" FontSize="11" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#C0392B, Dark=#E74C3C}" HorizontalOptions="Center"/>
+                        <Label Text="{Binding CenterSummary.OverallTotalOverdueDisplay, FallbackValue='₱0.00'}" FontSize="15" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#E74C3C, Dark=#F05A4B}" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="2" BackgroundColor="{AppThemeBinding Light=#FFE6F2, Dark=#2A1B24}" StrokeThickness="0" Padding="10,8">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12"/>
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                        <Label Text="{Binding OverallRemainingText}" FontSize="11" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#ff577f, Dark=#FF80C0}" HorizontalOptions="Center"/>
+                        <Label Text="{Binding CenterSummary.OverallTotalRemainingDisplay, FallbackValue='₱0.00'}" FontSize="15" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#D43F6A, Dark=#FF5E8E}" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+        </Border>
+
     </Grid>
 </ContentView>

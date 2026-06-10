@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:dtos="clr-namespace:WorkeaseMAUI.Cdw.Dtos"
+             x:Class="WorkeaseMAUI.Cdw.Views.AddHealthView"
+             x:Name="addHealthViewPage"
+             BackgroundColor="{AppThemeBinding Light=#FBFBFB, Dark=#121212}">
+
+    <Grid RowDefinitions="*, *">
+
+        <Grid Grid.Row="0" RowDefinitions="Auto, *">
+
+            <VerticalStackLayout Grid.Row="0" Padding="15,10,15,5" Spacing="10">
+                <Border BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}" 
+                        StrokeThickness="2" 
+                        Stroke="{AppThemeBinding Light=#FF66B2, Dark=#FF80C0}" 
+                        HeightRequest="50">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="25" />
+                    </Border.StrokeShape>
+                    <Grid ColumnDefinitions="Auto, *">
+                        <Image Source="search_pink.png" HeightRequest="25" WidthRequest="25" Margin="15,0,10,0" VerticalOptions="Center"/>
+                        <Entry Grid.Column="1" 
+                               Placeholder="{Binding SearchPlaceholderText}" 
+                               PlaceholderColor="{AppThemeBinding Light=#FFB3D9, Dark=#885070}" 
+                               TextColor="{AppThemeBinding Light=Black, Dark=White}" 
+                               Text="{Binding ChildSearchQuery}"
+                               TextChanged="OnChildSearchChanged"
+                               VerticalOptions="Center" 
+                               FontSize="15"/>
+                    </Grid>
+                </Border>
+
+                <Label Text="{Binding SelectChildText}" FontSize="14" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#ff577f, Dark=#FF80C0}" Margin="5,5,0,0"/>
+            </VerticalStackLayout>
+
+            <CollectionView Grid.Row="1" 
+                            ItemsSource="{Binding AvailableChildren}" 
+                            VerticalScrollBarVisibility="Default"
+                            Margin="0,5">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="6"/>
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="dtos:ChildSummaryDto">
+                        <Grid Padding="15,0">
+                            <Border x:Name="ChildCardBorder"
+                                    BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}" 
+                                    StrokeThickness="1" 
+                                    Stroke="{AppThemeBinding Light=#FFE6F2, Dark=#2A1822}" 
+                                    Padding="15,8,15,10">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="10" />
+                                </Border.StrokeShape>
+
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnChildSelected" />
+                                </Border.GestureRecognizers>
+
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroupList>
+                                        <VisualStateGroup x:Name="CommonStates">
+                                            <VisualState x:Name="Normal">
+                                                <VisualState.Setters>
+                                                    <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=White, Dark=#1E1E1E}" />
+                                                    <Setter Property="Stroke" Value="{AppThemeBinding Light=#FFE6F2, Dark=#2A1822}" />
+                                                    <Setter TargetName="ChildNameLabel" Property="Label.TextColor" Value="{AppThemeBinding Light=Black, Dark=White}" />
+                                                    <Setter TargetName="ChildGenderLabel" Property="Label.TextColor" Value="{AppThemeBinding Light=Gray, Dark=#AAAAAA}" />
+                                                    <Setter TargetName="NextArrowImage" Property="Image.Opacity" Value="0.5" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+
+                                            <VisualState x:Name="Selected">
+                                                <VisualState.Setters>
+                                                    <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#FF85A2, Dark=#5C1E33}" />
+                                                    <Setter Property="Stroke" Value="{AppThemeBinding Light=#FF577f, Dark=#D8436B}" />
+                                                    <Setter TargetName="ChildNameLabel" Property="Label.TextColor" Value="White" />
+                                                    <Setter TargetName="ChildGenderLabel" Property="Label.TextColor" Value="#FFCCEA" />
+                                                    <Setter TargetName="NextArrowImage" Property="Image.Opacity" Value="1.0" />
+                                                </VisualState.Setters>
+                                            </VisualState>
+                                        </VisualStateGroup>
+                                    </VisualStateGroupList>
+                                </VisualStateManager.VisualStateGroups>
+
+                                <Grid ColumnDefinitions="*, Auto">
+                                    <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                                        <Label x:Name="ChildNameLabel" Text="{Binding ChildFullName}" FontSize="14" FontAttributes="Bold"/>
+                                        <Label x:Name="ChildGenderLabel" Text="{Binding ChildGender}" FontSize="11"/>
+                                    </VerticalStackLayout>
+
+                                    <Image x:Name="NextArrowImage" Grid.Column="1" Source="next_arrow.png" HeightRequest="12" WidthRequest="12" VerticalOptions="Center"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <CollectionView.Footer>
+                    <Grid HeightRequest="15"/>
+                </CollectionView.Footer>
+            </CollectionView>
+        </Grid>
+
+        <Border Grid.Row="1" 
+                BackgroundColor="{AppThemeBinding Light=#FFE6F2, Dark=#23151D}" 
+                StrokeThickness="1" 
+                Stroke="{AppThemeBinding Light=#FFB3D9, Dark=#4A2137}" 
+                Padding="0"
+                Margin="15,10,15,15">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10" />
+            </Border.StrokeShape>
+
+            <ScrollView Orientation="Vertical" VerticalScrollBarVisibility="Default">
+                <VerticalStackLayout Spacing="12" Padding="20,15">
+
+                    <HorizontalStackLayout Spacing="5" Margin="0,0,0,5">
+                        <Label Text="{Binding RecordingMetricsForText}" FontSize="13" TextColor="{AppThemeBinding Light=Black, Dark=White}" VerticalOptions="Center"/>
+                        <Label Text="{Binding DisplayTargetChildName}" 
+                               FontSize="14" 
+                               FontAttributes="Bold" 
+                               TextColor="{AppThemeBinding Light=#ff577f, Dark=#FF80C0}" 
+                               VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="15">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="{Binding HeightLabelText}" FontSize="12" TextColor="{AppThemeBinding Light=Black, Dark=White}" FontAttributes="Bold"/>
+                            <Border BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}" StrokeThickness="1" Stroke="{AppThemeBinding Light=#FF66B2, Dark=#FF80C0}" HeightRequest="45">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="8"/>
+                                </Border.StrokeShape>
+                                <Entry Keyboard="Numeric" 
+                                       Text="{Binding InputHeight}" 
+                                       TextColor="{AppThemeBinding Light=Black, Dark=White}" 
+                                       Placeholder="0.0"
+                                       PlaceholderColor="{AppThemeBinding Light=DarkGray, Dark=Gray}"
+                                       Margin="10,0" 
+                                       VerticalOptions="Center"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="{Binding WeightLabelText}" FontSize="12" TextColor="{AppThemeBinding Light=Black, Dark=White}" FontAttributes="Bold"/>
+                            <Border BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}" StrokeThickness="1" Stroke="{AppThemeBinding Light=#FF66B2, Dark=#FF80C0}" HeightRequest="45">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="8"/>
+                                </Border.StrokeShape>
+                                <Entry Keyboard="Numeric" 
+                                       Text="{Binding InputWeight}" 
+                                       TextColor="{AppThemeBinding Light=Black, Dark=White}" 
+                                       Placeholder="0.0"
+                                       PlaceholderColor="{AppThemeBinding Light=DarkGray, Dark=Gray}"
+                                       Margin="10,0" 
+                                       VerticalOptions="Center"/>
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding RecordDateLabelText}" FontSize="12" TextColor="{AppThemeBinding Light=Black, Dark=White}" FontAttributes="Bold"/>
+                        <Border BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}" StrokeThickness="1" Stroke="{AppThemeBinding Light=#FF66B2, Dark=#FF80C0}" HeightRequest="45">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8"/>
+                            </Border.StrokeShape>
+                            <DatePicker Date="{Binding RecordDate}" 
+                                        TextColor="{AppThemeBinding Light=Black, Dark=White}" 
+                                        Margin="10,0" 
+                                        VerticalOptions="Center"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding NotesLabelText}" FontSize="12" TextColor="{AppThemeBinding Light=Black, Dark=White}" FontAttributes="Bold"/>
+                        <Border BackgroundColor="{AppThemeBinding Light=White, Dark=#1E1E1E}" StrokeThickness="1" Stroke="{AppThemeBinding Light=#FF66B2, Dark=#FF80C0}" HeightRequest="70">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8"/>
+                            </Border.StrokeShape>
+                            <Editor Text="{Binding InputNotes}" 
+                                    TextColor="{AppThemeBinding Light=Black, Dark=White}" 
+                                    Placeholder="{Binding NotesPlaceholderText}"
+                                    PlaceholderColor="{AppThemeBinding Light=DarkGray, Dark=Gray}"
+                                    FontSize="13"
+                                    Margin="5" 
+                                    AutoSize="Disabled"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="10" Margin="0,5,0,0">
+                        <Button Text="{Binding BtnCreateText}"
+                                BackgroundColor="{AppThemeBinding Light=#ff577f, Dark=#D8436B}"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                FontSize="16"
+                                HeightRequest="50"
+                                CornerRadius="25"
+                                Clicked="OnCreateRecordClicked"/>
+
+                        <Button Text="{Binding BtnCancelText}"
+                                BackgroundColor="Transparent"
+                                TextColor="{AppThemeBinding Light=#ff577f, Dark=#FF80C0}"
+                                FontSize="14"
+                                HeightRequest="40"
+                                Clicked="OnCancelClicked"/>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </Border>
+    </Grid>
+</ContentView>
